@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Consultant Web</title>
+
+    <!-- Importation des polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           VARIABLES CSS (Palette IÉSEG Conseil)
+           ========================================= */
+        :root {
+            --navy: #001534;          /* Bleu Marine profond (Titres, Footer) */
+            --yellow: #ffb703;        /* Jaune Éclatant (Boutons, Accents) */
+            --yellow-hover: #e0a000;
+            --white: #ffffff;
+            --light-gray: #f7f9fa;    /* Gris très clair (Fonds de section) */
+            --text-main: #333333;     /* Texte corps principal */
+            --text-muted: #666666;
+            
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            
+            --shadow-soft: 0 4px 12px rgba(0, 21, 52, 0.05);
+            --shadow-hover: 0 12px 24px rgba(0, 21, 52, 0.12);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        /* =========================================
+           RESET & STYLES GLOBAUX
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-title);
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Bouton principal (Style Corporate dynamique) */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--navy);
+            font-family: var(--font-title);
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 4px; /* Bords légèrement arrondis */
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(255, 183, 3, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--yellow-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(255, 183, 3, 0.4);
+        }
+
+        /* =========================================
+           STRUCTURE SPA (Single Page Application)
+           ========================================= */
+        .view {
+            display: none;
+            opacity: 0;
+        }
+
+        .view.active {
+            display: block;
+            animation: fadeIn 0.6s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================
+           NAVIGATION & HEADER TOP
+           ========================================= */
+        nav {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--navy);
+        }
+
+        .logo span {
+            color: var(--yellow);
+        }
+
+        /* =========================================
+           SECTION HERO (Accueil)
+           ========================================= */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5rem 5%;
+            min-height: 80vh;
+            background: var(--white);
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Effet géométrique élégant derrière l'image */
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 100%;
+            height: 100%;
+            background-color: var(--light-gray);
+            border: 4px solid var(--yellow);
+            border-radius: 8px;
+            z-index: 0;
+            max-width: 450px;
+        }
+
+        .hero-image img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* =========================================
+           SECTION EXPERTISE (Cartes)
+           ========================================= */
+        .expertise {
+            background-color: var(--light-gray);
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Soulignement dynamique du titre */
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--yellow);
+            border-radius: 2px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: var(--transition);
+            border-top: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Effet au survol des cartes */
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-top: 4px solid var(--yellow);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Petite flèche d'interaction */
+        .card-arrow {
+            margin-top: 1.5rem;
+            color: var(--yellow);
+            font-weight: 600;
+            font-family: var(--font-title);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: var(--transition);
+        }
+
+        .card:hover .card-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* =========================================
+           PAGES DE DÉTAILS (Vue secondaire)
+           ========================================= */
+        .detail-page {
+            padding: 4rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+            min-height: 80vh;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: none;
+            color: var(--navy);
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .btn-back:hover {
+            color: var(--yellow);
+            transform: translateX(-5px);
+        }
+
+        .detail-header {
+            margin-bottom: 3rem;
+        }
+
+        .detail-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-banner {
+            width: 100%;
+            height: 400px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            margin-bottom: 3rem;
+            background-size: cover;
+            background-position: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        .detail-text h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .detail-list {
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+        }
+
+        .detail-list li {
+            position: relative;
+            margin-bottom: 0.8rem;
+            color: var(--text-muted);
+            padding-left: 1.5rem;
+        }
+
+        /* Puces personnalisées liste détail */
+        .detail-list li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--yellow);
+            font-size: 0.8rem;
+        }
+
+        .detail-sidebar {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--navy);
+            height: fit-content;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+           ========================================= */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 3rem;
+            }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-image { margin-top: 2rem; }
+            .detail-content { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de navigation -->
+    <nav>
+        <div class="logo">Mon<span>Portfolio.</span></div>
+        <!-- Bouton contact optionnel -->
+        <a href="mailto:contact@email.com" class="btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Me contacter</a>
+    </nav>
+
+    <!-- ===================================================================
+         VUE PRINCIPALE (Accueil)
+         =================================================================== -->
+    <div id="view-home" class="view active">
+        
+        <!-- Section Hero -->
+        <header class="hero">
+            <div class="hero-content">
+                <h1>Créons ensemble des solutions <span style="color: var(--yellow);">digitales d'excellence.</span></h1>
+                <!-- INSÉRER ICI : Ton texte de présentation -->
+                <p>Consultant et Développeur Web passionné. J'accompagne les entreprises et porteurs de projets dans leur transformation numérique avec la rigueur d'un cabinet de conseil et l'agilité d'une startup.</p>
+                <button class="btn-primary" onclick="document.getElementById('expertise-section').scrollIntoView({behavior: 'smooth'})">
+                    Découvrir mon expertise
+                </button>
+            </div>
+            <div class="hero-image">
+                <!-- INSÉRER ICI : Ta photo de profil. Remplace l'attribut src -->
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Portrait Consultant">
+            </div>
+        </header>
+
+        <!-- Section Expertise (Les 6 blocs) -->
+        <section id="expertise-section" class="expertise">
+            <div class="section-header">
+                <h2>Mes Domaines d'Expertise</h2>
+            </div>
+            
+            <div class="cards-grid">
+                
+                <!-- CARTE 1 (Cliquable -> Ouvre le détail 1) -->
+                <!-- L'attribut data-target indique l'ID de la vue à afficher -->
+                <div class="card" data-target="view-detail-1">
+                    <div class="card-icon">💡</div>
+                    <h3>Stratégie Digitale</h3>
+                    <p>Analyse de votre marché et conception d'une feuille de route numérique sur-mesure pour maximiser votre impact.</p>
+                    <div class="card-arrow">En savoir plus →</div>
+                </div>
+
+                <!-- CARTE 2 (Cliquable -> Ouvre le détail 2) -->
+                <div class="card" data-target="view-detail-2">
+                    <div class="card-icon">💻</div>
+                    <h3>Développement Web</h3>
+                    <p>Création d'applications web robustes, performantes et scalables, adaptées à vos processus métiers.</p>
+                    <div class="card-arrow">En savoir plus →</div>
+                </div>
+
+                <!-- CARTE 3 (À configurer avec un nouvel ID view-detail-3 si souhaité) -->
+                <div class="card" data-target="view-detail-1">
+                    <div class="card-icon">🎨</div>
+                    <h3>UX / UI Design</h3>
+                    <p>Design d'interfaces centrées sur l'utilisateur, alliant esthétisme corporate et ergonomie sans faille.</p>
+                    <div class="card-arrow">En savoir plus →</div>
+                </div>
+
+                <!-- CARTE 4 -->
+                <div class="card" data-target="view-detail-1">
+                    <div class="card-icon">📊</div>
+                    <h3>Analyse de Données</h3>
+                    <p>Exploitation et visualisation de vos datas pour faciliter la prise de décisions stratégiques.</p>
+                    <div class="card-arrow">En savoir plus →</div>
+                </div>
+
+                <!-- CARTE 5 -->
+                <div class="card" data-target="view-detail-1">
+                    <div class="card-icon">🚀</div>
+                    <h3>Audit & Performance SEO</h3>
+                    <p>Optimisation technique de vos plateformes pour garantir une visibilité maximale sur les moteurs de recherche.</p>
+                    <div class="card-arrow">En savoir plus →</div>
+                </div>
+
+                <!-- CARTE 6 -->
+                <div class="card" data-target="view-detail-1">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Gestion de Projet Agile</h3>
+                    <p>Pilotage de bout en bout de vos projets tech en méthodologie Scrum, respect des délais et du budget.</p>
+                    <div class="card-arrow">En savoir plus →</div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================================================================
+         VUES DE DÉTAILS (SPA - Cachées par défaut)
+         =================================================================== -->
+         
+    <!-- VUE DÉTAIL 1 : Stratégie Digitale -->
+    <div id="view-detail-1" class="view">
+        <div class="detail-page">
+            <button class="btn-back" data-target="view-home">← Retour à l'accueil</button>
+            
+            <div class="detail-header">
+                <h1>Stratégie Digitale</h1>
+                <p style="color: var(--text-muted); font-size: 1.2rem;">Construire les fondations de votre réussite en ligne.</p>
+            </div>
+
+            <!-- INSÉRER ICI : Image d'illustration de la thématique -->
+            <div class="detail-banner" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"></div>
+
+            <div class="detail-content">
+                <div class="detail-text">
+                    <h3>Méthodologie & Approche</h3>
+                    <p>Telle une mission de conseil classique, j'adopte une démarche analytique rigoureuse pour auditer votre existant. L'objectif est de comprendre votre proposition de valeur et d'identifier les leviers de croissance digitaux inexploités.</p>
+                    
+                    <h3>Livrables proposés</h3>
+                    <ul class="detail-list">
+                        <li>Audit complet de l'écosystème web (forces, faiblesses, opportunités).</li>
+                        <li>Benchmark concurrentiel et analyse sectorielle.</li>
+                        <li>Recommandations stratégiques et roadmap de déploiement.</li>
+                        <li>Définition des KPIs (Indicateurs de Performance).</li>
+                    </ul>
+
+                    <p>Je m'engage à fournir un accompagnement sur-mesure, avec des points de suivi réguliers, garantissant une transparence totale et une adaptation continue à vos enjeux.</p>
+                </div>
+                
+                <div class="detail-sidebar">
+                    <h3 style="margin-top:0; font-size:1.2rem;">Pourquoi cette expertise ?</h3>
+                    <p style="font-size:0.9rem;">Une stratégie solide est le prérequis de tout développement technique. Sans vision claire, les investissements web sont souvent vains.</p>
+                    <button class="btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 0.8rem; font-size: 0.9rem;" onclick="window.location.href='mailto:contact@email.com'">Me solliciter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VUE DÉTAIL 2 : Développement Web -->
+    <div id="view-detail-2" class="view">
+        <div class="detail-page">
+            <button class="btn-back" data-target="view-home">← Retour à l'accueil</button>
+            
+            <div class="detail-header">
+                <h1>Développement Web</h1>
+                <p style="color: var(--text-muted); font-size: 1.2rem;">Des solutions techniques robustes pour concrétiser vos idées.</p>
+            </div>
+
+            <!-- INSÉRER ICI : Image d'illustration -->
+            <div class="detail-banner" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"></div>
+
+            <div class="detail-content">
+                <div class="detail-text">
+                    <h3>Excellence Technique</h3>
+                    <p>De la création d'une vitrine institutionnelle au développement d'une application métier complexe, je code selon les meilleurs standards de l'industrie (Clean Code, architecture scalable).</p>
+                    
+                    <h3>Technologies Maîtrisées</h3>
+                    <ul class="detail-list">
+                        <li><strong>Frontend :</strong> HTML5, CSS3, JavaScript (React, Vue.js).</li>
+                        <li><strong>Backend :</strong> Node.js, Python, PHP.</li>
+                        <li><strong>Bases de données :</strong> SQL (PostgreSQL, MySQL) et NoSQL.</li>
+                        <li><strong>DevOps :</strong> Intégration continue, déploiement automatisé (CI/CD).</li>
+                    </ul>
+
+                    <p>Mon profil hybride (Consultant/Développeur) me permet de comprendre vos besoins métiers et de les traduire techniquement sans perte d'information.</p>
+                </div>
+                
+                <div class="detail-sidebar">
+                    <h3 style="margin-top:0; font-size:1.2rem;">L'avantage sur-mesure</h3>
+                    <p style="font-size:0.9rem;">Fini les solutions génériques limitées. Obtenez un outil propriétaire pensé spécifiquement pour l'ergonomie de vos équipes et l'acquisition de vos clients.</p>
+                    <button class="btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 0.8rem; font-size: 0.9rem;" onclick="window.location.href='mailto:contact@email.com'">Démarrer un projet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSTRUCTIONS POUR AJOUTER D'AUTRES PAGES : 
+         1. Copiez/collez le bloc <div id="view-detail-2" class="view">...</div> juste au-dessus.
+         2. Changez l'ID (ex: id="view-detail-3").
+         3. Modifiez le texte et l'image.
+         4. Dans la section Expertise, mettez data-target="view-detail-3" sur la carte correspondante.
+    -->
+
+    <!-- Footer commun -->
+    <footer>
+        <h2 style="color: var(--white); margin-bottom: 1rem;">Prêt à propulser votre entreprise ?</h2>
+        <p style="margin-bottom: 2rem;">Contactez-moi pour discuter de vos problématiques de transformation digitale.</p>
+        <p>&copy; 2023 Mon Portfolio. Inspiré par l'excellence.</p>
+    </footer>
+
+    <!-- ===================================================================
+         JAVASCRIPT (Logique de navigation SPA)
+         =================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sélection des éléments interactifs
+            const cards = document.querySelectorAll('.card');
+            const backButtons = document.querySelectorAll('.btn-back');
+            const views = document.querySelectorAll('.view');
+
+            // Fonction pour changer de vue (transition)
+            function switchView(targetId) {
+                // Remonter en haut de la page lors du changement
+                window.scrollTo({ top: 0, behavior: 'instant' });
+
+                // Cacher toutes les vues
+                views.forEach(view => {
+                    view.classList.remove('active');
+                });
+
+                // Afficher la vue ciblée (ce qui déclenche l'animation fade-in CSS)
+                const targetView = document.getElementById(targetId);
+                if(targetView) {
+                    targetView.classList.add('active');
+                } else {
+                    console.error("Erreur : La vue '" + targetId + "' n'existe pas.");
+                    // Fallback vers l'accueil si l'ID n'est pas trouvé
+                    document.getElementById('view-home').classList.add('active');
+                }
+            }
+
+            // Ajouter l'événement de clic sur toutes les cartes
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    switchView(targetId);
+                });
+            });
+
+            // Ajouter l'événement de clic sur tous les boutons "Retour"
+            backButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    switchView(targetId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
